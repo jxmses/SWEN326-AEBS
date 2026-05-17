@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: nz.ac.vuw.aebs.core.fault.FaultManagerTest
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.053 s -- in nz.ac.vuw.aebs.core.fault.FaultManagerTest
