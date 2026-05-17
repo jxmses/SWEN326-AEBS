@@ -64,8 +64,37 @@ public final class BrakeCommand {
      */
     public long getIssuedAtMs() { return issuedAtMs; }
 
+    /**
+     * Returns the braking intensity as a value between 0.0 and 1.0.
+     * Used by the simulator to display and log braking force.
+     * Maps BrakingLevel to a normalised intensity value:
+     *   HIGH   = 1.0  (full emergency stop — 100%)
+     *   MEDIUM = 0.6  (partial intervention — 60%)
+     *   LOW    = 0.2  (light pre-charge — 20%)
+     *   NONE   = 0.0  (no braking)
+     *
+     * @return intensity between 0.0 and 1.0
+     */
+    public double getIntensity() {
+        assert level != null : "Pre: level must not be null";
+
+        final double intensity;
+        switch (level) {
+            case HIGH:   intensity = 1.0; break;
+            case MEDIUM: intensity = 0.6; break;
+            case LOW:    intensity = 0.2; break;
+            default:     intensity = 0.0; break;
+        }
+
+        assert intensity >= 0.0 && intensity <= 1.0
+                : "Post: intensity must be between 0.0 and 1.0";
+        return intensity;
+    }
+
     @Override
     public String toString() {
-        return "BrakeCommand{level=" + level + ", issuedAt=" + issuedAtMs + "ms}";
+        return "BrakeCommand{level=" + level
+                + ", intensity=" + getIntensity()
+                + ", issuedAt=" + issuedAtMs + "ms}";
     }
 }
