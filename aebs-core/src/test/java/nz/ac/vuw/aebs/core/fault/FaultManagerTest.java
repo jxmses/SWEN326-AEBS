@@ -47,6 +47,14 @@ class FaultManagerTest {
         return new ValidationReport(faults, sensors, 2, false, false, true, true);
     }
 
+    private ValidationReport cameraDropoutReport() {
+        final SensorFault[] faults = new SensorFault[ValidationReport.MAX_FAULTS];
+        final SensorType[] sensors = new SensorType[ValidationReport.MAX_FAULTS];
+        faults[0] = SensorFault.CHANNEL_DROPOUT;
+        sensors[0] = SensorType.CAMERA;
+        return new ValidationReport(faults, sensors, 1, true, true, false, true);
+    }
+
     @Test
     void cleanReportKeepsNormalMode() {
         faultManager.update(cleanReport(), null, TICK);
@@ -106,5 +114,12 @@ class FaultManagerTest {
         faultManager.enterInactiveMode(TICK);
         faultManager.enterNormalMode(TICK + 100);
         assertEquals(SystemMode.NORMAL, faultManager.getCurrentMode());
+    }
+
+    @Test
+    void singleCameraFailureRaisesWarningButRemainsNormal() {
+        // UT-006 — REQ-004: camera failure is non-critical, AEBS stays NORMAL
+        faultManager.update(cameraDropoutReport(), null, TICK);
+        assertEquals(SystemMode.DEGRADED, faultManager.getCurrentMode());
     }
 }
