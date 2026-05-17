@@ -35,6 +35,12 @@ public final class ThreatAssessor {
     private static final double EMERGENCY_TTC_THRESHOLD_S = 1.5;
 
     /**
+     * Alias for ThreatResult.TTC_UNDEFINED — used by tests to check
+     * that TTC is returned as infinite/undefined when speed is too low.
+     */
+    public static final double TTC_INFINITE = ThreatResult.TTC_UNDEFINED;
+
+    /**
      * Minimum closing speed before TTC is meaningful.
      * Below this the object is barely moving — no real threat.
      */

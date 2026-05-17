@@ -1,5 +1,6 @@
 package nz.ac.vuw.aebs.core.threat;
 
+import nz.ac.vuw.aebs.core.iface.SensitivityConfig;
 import nz.ac.vuw.aebs.core.sensor.SensorReading;
 import nz.ac.vuw.aebs.core.sensor.SensorSnapshot;
 import nz.ac.vuw.aebs.core.sensor.SensorType;
